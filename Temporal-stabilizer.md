@@ -20,7 +20,7 @@ picture: flicker, "boiling" in still areas, wobbling lines and shimmering detail
 
 # Universal, in detail
 
-The code is [`core/ustab.py`](https://github.com/EVA0111/DVDRestore/blob/main/core/ustab.py).
+The code is [`core/ustab.py`](https://github.com/EVA0111/EVA-toolkit/blob/main/core/ustab.py).
 
 ## 1. The problem it solves
 

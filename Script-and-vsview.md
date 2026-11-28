@@ -2,7 +2,7 @@
 
 ## Script step
 
-Everything DVD Restore does is a **VapourSynth** script built from your settings. The Script step shows it:
+Everything EVA toolkit does is a **VapourSynth** script built from your settings. The Script step shows it:
 
 * **Check**: runs the script and reports errors
 * **Rebuild from settings**: throws away hand edits and builds it again

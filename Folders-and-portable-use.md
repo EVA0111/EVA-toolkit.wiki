@@ -1,7 +1,7 @@
 # Folders and portable use
 
 ```
-DVD Restore.exe      starts the app
+EVA toolkit.exe      starts the app
 Self-test.bat        checks this PC can run every stage
 portable.json        marks the copy as portable (it uses only its own runtime\ folder)
 app\                 the window (Electron) and the Dependencies window
@@ -18,7 +18,7 @@ settings.json        your settings
 
 ## Portable
 
-Everything is found relative to `DVD Restore.exe`, so you can move or copy the folder to another place, drive or
+Everything is found relative to `EVA toolkit.exe`, so you can move or copy the folder to another place, drive or
 PC at any time. On every start the app:
 
 * makes `engines\`, `temp\` and `runtime\` again if they were deleted;

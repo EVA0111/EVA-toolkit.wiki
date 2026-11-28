@@ -5,7 +5,7 @@
 You need Python 3.12, Node.js (for Electron), a *full* ffmpeg build (with the DVD-Video reader) and MKVToolNix.
 
 ```powershell
-git clone https://github.com/EVA0111/DVDRestore.git
+git clone https://github.com/EVA0111/EVA-toolkit.git
 cd DVDRestore\app
 npm install
 cd ..
@@ -31,9 +31,9 @@ python tools\selftest.py
 python tools\build_portable.py dist\DVDRestore-v0.1-alpha --zip
 ```
 
-This writes the release folder and `DVDRestore-v0.1-alpha.zip`:
+This writes the release folder and `EVAtoolkit-v0.3-alpha.zip`:
 
-* `DVD Restore.exe`: compiled from `tools\launcher.cs` with the C# compiler that comes with Windows
+* `EVA toolkit.exe`: compiled from `tools\launcher.cs` with the C# compiler that comes with Windows
 * `app\`, `core\`, `models\`, `runtime\electron\`, `portable.json`, `README.md`, `Self-test.bat`
 
 At the end it scans the copy for personal paths, user names and e-mail addresses.
@@ -58,4 +58,4 @@ At the end it scans the copy for personal paths, user names and e-mail addresses
 
 ## Licence
 
-GPL-3.0. See [`LICENSE`](https://github.com/EVA0111/DVDRestore/blob/main/LICENSE).
+GPL-3.0. See [`LICENSE`](https://github.com/EVA0111/EVA-toolkit/blob/main/LICENSE).

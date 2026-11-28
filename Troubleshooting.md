@@ -1,9 +1,9 @@
 # Troubleshooting
 
-### "DVD Restore is running from inside the zip file"
-Unpack the whole zip first (right-click → *Extract All*), then start `DVD Restore.exe` in the unpacked folder.
+### "EVA toolkit is running from inside the zip file"
+Unpack the whole zip first (right-click → *Extract All*), then start `EVA toolkit.exe` in the unpacked folder.
 
-### "Parts of DVD Restore are missing next to this file"
+### "Parts of EVA toolkit are missing next to this file"
 The folder is incomplete. Unpack the whole download again, keeping all folders together.
 
 ### The Dependencies window seems stuck
@@ -39,5 +39,10 @@ Some film sections were kept at 30p. Raise **Fine-tune IVTC ▾ → Video thresh
 (40–60) if combing slips through.
 
 ### Still stuck?
-Use **Collect report** and open an [issue](https://github.com/EVA0111/DVDRestore/issues) with the zip (look inside
+Use **Help → Report a problem** (it writes one small zip: the log, your settings and a screenshot) and open an [issue](https://github.com/EVA0111/EVA-toolkit/issues) with the zip (look inside
 first: it contains frames of your video), the log, and what you expected to see.
+
+### A filter from the library says it cannot run
+Some plugins need a partner clip, a specific format or a GPU runtime. The library hides untested ones behind
+"Show untested"; plugins built for the old VapourSynth API 3 do not load at all. A **✕** on a step never breaks the
+chain: a deleted step just does nothing (press **Restore** to bring it back).

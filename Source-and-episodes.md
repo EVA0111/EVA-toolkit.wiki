@@ -34,8 +34,8 @@ others.
 Below the preview, the **trim** controls set an in and out point (**Set**), and **Undo trim** removes them.
 This is handy for test exports of a short part.
 
-## Collect report
+## Report a problem
 
-**Collect report** (bottom left) measures the current source and saves a zip with the measurements, sample frames,
-short clips, your settings and the log. Attach it to an [issue](https://github.com/EVA0111/DVDRestore/issues)
-when something looks wrong. It contains frames of your video, so look inside before sharing it publicly.
+**Help → Report a problem** writes one small zip: what you typed, the version and system, the log, your settings and a
+screenshot. Attach it to an [issue](https://github.com/EVA0111/EVA-toolkit/issues) when something looks wrong. It can
+contain frames of your video, so look inside before sharing it publicly.

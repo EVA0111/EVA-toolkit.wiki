@@ -1,32 +1,40 @@
-# DVD Restore
+# EVA toolkit
 
-**DVD Restore** is a Windows app that restores NTSC and PAL DVDs, other video files and still images: anime,
-cartoons and live action. It undoes what the DVD's mastering and the MPEG encoder did to the picture, then
-encodes and muxes the result with all audio and subtitle tracks.
+**EVA toolkit** (formerly DVD Restore) is a Windows app that restores NTSC and PAL DVDs, other video files and still
+images: anime, cartoons and live action. It undoes what the DVD's mastering and the MPEG encoder did to the picture,
+lets you add any VapourSynth filter or AI model, then encodes and muxes the result with all audio and subtitle tracks.
 
-> **Version 0.1 alpha.** It works on the discs it was tuned on and passes its own self-test, but expect rough
-> edges. Reports with a short sample are welcome in [Issues](https://github.com/EVA0111/DVDRestore/issues).
+> **Version 0.3 alpha.** It works on the discs it was tuned on and passes its own self-test, but expect rough
+> edges. Reports are welcome in [Issues](https://github.com/EVA0111/EVA-toolkit/issues); **Help → Report a problem**
+> in the app builds the report.
 
 ## Start here
 
+* **[[Guide]]**: the easy guide, with pictures
 * **[[Installation]]**: download, first start and the Dependencies window
-* **[[Quick start]]**: from a disc to a finished file in six steps
+* **[[Quick start]]**: from a disc to a finished file
 
-## The steps of the window
+## The window
 
-| Step | What you do there |
+The three tabs at the top are the steps: **Filtering → Colour → Deliver**. The preview is in the middle, the
+Timeline under it, Media and Presets on the left.
+
+| Where | What you do there |
 |---|---|
 | [[Source and episodes]] | open an ISO, a `VIDEO_TS` folder, a video file or an image; pick the title; cut episodes |
-| [[Repair]] | telecine and interlacing, dot crawl and rainbows, MPEG blocking, halos, colour shift and bleed |
-| [[Temporal stabilizer]] | steady flicker, boil and line wobble (part of Repair) |
-| [[Colour]] | levels, colour wheels, curves, LUTs, adjustment layers, scopes |
+| [[Repair]] (Filtering) | the steps: telecine and interlacing, dot crawl and rainbows, MPEG blocks, halos, colour alignment, crop, stabilizer, size, sharpen; delete them or add your own |
+| [[Filter library]] | 450+ filters: VapourSynth plugins, vs-jetpack, the app's stages, your own code |
+| [[AI models and engines]] | your upscale / restore models, their TensorRT engines, the shipped evana01 models |
+| [[Timeline and ranges]] | razor, cuts, run a step on a part of the video, adjustment layers |
+| [[Temporal stabilizer]] | steady flicker, boil and line wobble |
+| [[Colour]] (Colour tab) | levels, wheels, curves, LUTs, adjustment layers, scopes |
 | [[Crop and size]] | crop, aspect ratio, output size, resizer, sharpening |
 | [[Script and vsview]] | the VapourSynth script behind your settings; frame-accurate preview |
-| [[Export]] | encoder, quality, audio, file names, the queue and the sync check |
+| [[Export]] (Deliver tab) | encoder, quality, audio, the queue and the sync checks |
 
 ## Reference
 
-* [[Settings and engines]]: PyTorch or TensorRT, engine builds, the temporary folder
+* [[Settings and engines]]: PyTorch or TensorRT, engine builds, updates, the temporary folder
 * [[Troubleshooting]]: common problems and what to do
 * [[Folders and portable use]]: what is where, moving the app, updating, removing it
 * [[Building from source]]: running from the code and making the release zip
@@ -35,10 +43,11 @@ encodes and muxes the result with all audio and subtitle tracks.
 
 | You see | Cause | Fixed in |
 |---|---|---|
-| Juddering pans, combing on moving edges | 3:2 pulldown / interlacing | Repair → Telecine & interlacing |
-| Crawling checkerboard on edges, colour fringes ("rainbows") | composite-video crosstalk in the master | Repair → Composite artifacts |
-| 8-px blocks, mosquito noise around lines | MPEG-2 compression | Repair → Compression |
-| Bright or dark rims beside outlines, echoes | analog edge enhancement / ringing | Repair → Halos |
-| Colour sitting off the lines, smeared colour | chroma delay and low colour resolution | Repair → Colour alignment |
+| Juddering pans, combing on moving edges | 3:2 pulldown / interlacing | Telecine & interlacing (press **Analyze**) |
+| Crawling checkerboard on edges, colour fringes ("rainbows") | composite-video crosstalk in the master | Composite artifacts |
+| 8-px blocks, mosquito noise around lines | MPEG-2 compression | Compression |
+| Bright or dark rims beside outlines, echoes | analog edge enhancement / ringing | Halos |
+| Colour sitting off the lines, smeared colour | chroma delay and low colour resolution | Colour alignment |
 | Flicker, boiling still areas, wobbling lines | per-frame noise and filtering | [[Temporal stabilizer]] |
+| Camera shake, film-gate weave | old transfers | **Stab** / **Steady camera** in the [[Filter library]] |
 | Washed-out or crushed blacks, colour cast | mastering | [[Colour]] |

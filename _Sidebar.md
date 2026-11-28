@@ -1,12 +1,16 @@
 **[[Home]]**
 
 **Getting started**
+* [[Guide]] (with pictures)
 * [[Installation]]
 * [[Quick start]]
 
-**The steps**
+**The window**
 * [[Source and episodes]]
 * [[Repair]]
+* [[Filter library]]
+* [[AI models and engines]]
+* [[Timeline and ranges]]
 * [[Temporal stabilizer]]
 * [[Colour]]
 * [[Crop and size]]
@@ -20,4 +24,4 @@
 * [[Building from source]]
 
 ---
-[Download](https://github.com/EVA0111/DVDRestore/releases) · [Issues](https://github.com/EVA0111/DVDRestore/issues)
+[Download](https://github.com/EVA0111/EVA-toolkit/releases) · [Issues](https://github.com/EVA0111/EVA-toolkit/issues)

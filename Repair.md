@@ -1,11 +1,27 @@
 # Repair
 
-The Repair step fixes the source, group by group. Every group has an **Auto** button that measures the episode
-and sets the group. You can change any value afterwards.
+Repair is the **Filtering** tab. It is one list of steps: Telecine & interlacing, Composite artifacts, Compression,
+Halos, Colour alignment, Crop, Temporal stabilizer, Shape and size, Sharpen & lines. Each shows its name, a one-line
+summary and an **Auto** button (Telecine has **Analyze**). Click a header to open the step. Nothing runs by itself when
+a file opens: press **Analyze** first, then the Autos you want, and change any value afterwards.
 
-The processing order is fixed, roughly: crawl and rainbow cancellation → IVTC / PAL handling → comb safety net →
-MPEG repair → crawl and rainbow averaging → halo removal → colour shift and bleed → crop → stabilizer → colour
-correction → resize → encode → mux → sync check.
+## Your steps, your order
+
+* **Analyze** (Telecine & interlacing) looks at the picture (not only the flags): progressive, telecined or
+  interlaced, then frame rate, field order, ICP fix and repairs, and for VFR the VFR analysis.
+* **Move a step:** drag its ⠿ handle. Telecine and Composite artifacts always run first; the rest can be reordered.
+* **Delete a step:** hover its header and press **✕**. A deleted step does nothing (its settings are ignored) until you
+  press **Restore**; the **Analyze** button stays. **Delete all steps** (next to **+ Add a filter**) empties the list so
+  you can build your own; **Restore deleted steps** puts them all back. Deleting Telecine treats the source as
+  progressive (frames exactly as the disc has them); deleting Shape and size keeps the disc's own size.
+* **Add your own:** **+ Add a filter** ([[Filter library]]) and **+ Add a model** ([[AI models and engines]]) make
+  groups. Drag a group between the steps: it runs there, even instead of the IVTC. Filters placed after a deleted
+  step still run.
+* **Run on a part only:** drag a step or group onto the [[Timeline and ranges]].
+
+The usual order is: crawl and rainbow cancellation → IVTC / PAL handling → comb safety net → MPEG repair → crawl and
+rainbow averaging → halo removal → colour shift and bleed → crop → stabilizer → resize → sharpen, then the Colour tab's
+correction, then encode → mux → sync checks.
 
 ## Telecine & interlacing
 
