@@ -4,10 +4,6 @@
 images: anime, cartoons and live action. It undoes what the DVD's mastering and the MPEG encoder did to the picture,
 lets you add any VapourSynth filter or AI model, then encodes and muxes the result with all audio and subtitle tracks.
 
-> **Version 0.3 alpha.** It works on the discs it was tuned on and passes its own self-test, but expect rough
-> edges. Reports are welcome in [Issues](https://github.com/EVA0111/EVA-toolkit/issues); **Help → Report a problem**
-> in the app builds the report.
-
 ## Start here
 
 * **[[Guide]]**: the easy guide, with pictures
