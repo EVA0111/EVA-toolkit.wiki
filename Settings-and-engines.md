@@ -29,14 +29,23 @@ components, repair one, or add the optional vsview.
 
 ## Updates
 
-*Settings → Updates*: a few seconds after start the app asks GitHub for the latest release (one plain request, nothing
-about you is sent). If there is a newer one a banner offers it: it is downloaded, unpacked, and after the app closes
-copied over the folder (your settings, `runtime\python`, `engines\`, `temp\` and your own filters stay). It can be
-switched off or run by hand there.
+**Check now** (*Settings → Updates*), and a check a few seconds after every start (switch it off with *Check for updates when
+EVA toolkit starts*), ask GitHub for the latest release: one plain request, nothing about you is sent.
 
-## Auto-save and the log
+* **No newer version:** a line says *You have the latest version*.
+* **A newer version:** a dialog tells you the version, whether it is a small update or the full one (with the size), the
+  release notes, and lets you choose: **Update now**, **Later** (the start-up check does not ask again for that version;
+  **Check now** always does) or **What's new** (opens the release page).
 
-*View → Auto-save* keeps your settings for each source (every episode's own, layers, ranges, filters, cuts) and
-brings them back when you open it again, also after a crash. The app keeps a persistent log; **Help → Report a
-problem** packs it with your settings and a screenshot into one zip for an issue (look inside before sharing: it can
-contain frames of your video).
+**Update now** works like the update of any Windows app: EVA toolkit closes and a small window, **EVA updater**, shows a
+progress bar while it waits for the app to close, downloads, unpacks and installs the new files over the folder, and then
+starts EVA toolkit again by itself. **Cancel** (before the install step) or an error shows the reason and starts the old
+version again. Your settings, `runtime\python`, `engines\`, `temp\` and your own filters stay. If an export or the queue is
+running, the app asks you to finish it first.
+
+When only the program changed, the download is a **small code update** (a few MB); when models, plugins, Electron or the runtime
+changed it is the full zip. It only works in the portable copy (the zip), not when the app runs from the source folder.
+
+For release makers: `tools\build_portable.py --zip` also writes `EVAtoolkit-<version>-code-b<BASE>.zip` (upload it next to the full
+zip) and compiles `EVA updater.exe` from `tools\updater.cs`. Bump `BASE` in the script whenever models, plugins, Electron or the
+runtime change; a copy with the same base takes the small zip, any other copy takes the full one.

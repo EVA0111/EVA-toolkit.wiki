@@ -2,6 +2,15 @@
 
 **+ Add a filter** (Filtering tab) opens the library: 450+ filters in one searchable window.
 
+**The window (also the model library):** it is a floating panel. Drag it by its title bar, resize it from any edge or
+corner (place and size are remembered), or press **⧉** to **pop it out into a window of its own** that you can move
+anywhere, also outside the app or onto another monitor (**⇲** brings it back). It stays open while you work and closes
+only with its **✕**, so you can add several filters in a row.
+
+**Replace:** click the **name** of a filter or model in the chain. The library opens on that item; pick another and press
+**Use this instead**. It takes the old one's place (same position, on / off and group). A model keeps its strength and
+colour fix; a filter starts with the new filter's own settings. The arrow on the card opens its settings.
+
 | Part | What it is |
 |---|---|
 | Left | categories with counts: *EVA stages*, *Code templates*, *Your own filters*, Denoise & grain, Deband, Deblock, Analog & composite, Dehalo, Sharpen, Anti-aliasing, Deinterlace & IVTC, Motion & frame rate, Blur, Resize, Colour, Crop, Frames, Masks, Measure, Text, Distortion, Tiling, Advanced |
