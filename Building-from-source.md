@@ -31,7 +31,7 @@ python tools\selftest.py
 python tools\build_portable.py dist\DVDRestore-v0.1-alpha --zip
 ```
 
-This writes the release folder and `EVAtoolkit-v0.41-alpha.zip`:
+This writes the release folder and `EVAtoolkit-v0.42-alpha.zip`:
 
 * `EVA toolkit.exe`: compiled from `tools\launcher.cs` with the C# compiler that comes with Windows
 * `app\`, `core\`, `models\`, `runtime\electron\`, `portable.json`, `README.md`, `Self-test.bat`
