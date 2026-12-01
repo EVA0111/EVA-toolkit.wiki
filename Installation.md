@@ -12,7 +12,7 @@ EVA toolkit is **portable**: it runs from its own folder, installs nothing into 
 
 ## Download and first start
 
-1. Download **`EVAtoolkit-v0.42-alpha.zip`** from the
+1. Download **`EVAtoolkit-v0.43-alpha.zip`** from the
    [Releases page](https://github.com/EVA0111/EVA-toolkit/releases) (about 0.5 GB).
 2. **Unpack the whole zip** (right-click → *Extract All*) to any folder: another drive or a USB disk is fine.
    A path without unusual characters is safest. Don't start it from inside the zip: the launcher will tell you

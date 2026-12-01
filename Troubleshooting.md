@@ -46,3 +46,12 @@ first: it contains frames of your video), the log, and what you expected to see.
 Some plugins need a partner clip, a specific format or a GPU runtime. The library hides untested ones behind
 "Show untested"; plugins built for the old VapourSynth API 3 do not load at all. A **✕** on a step never breaks the
 chain: a deleted step just does nothing (press **Restore** to bring it back).
+
+### The Dependencies window stops with "tar.exe: LZMA codec is unsupported"
+Fixed in v0.43. On some Windows 10 builds the built-in `tar` cannot open `.7z` archives (ffmpeg, MKVToolNix). v0.43 uses an installed
+7-Zip, or downloads 7-Zip's small official extractor, and continues. On v0.42: install [7-Zip](https://www.7-zip.org) and press
+*Download and install* again, or update to v0.43.
+
+### The self-test says fft3dfilter.dll or composite.dll does not load
+They need FFTW (`libfftw3f-3.dll`). v0.43 ships it in `my_filters\plugins\_libs`.
+
