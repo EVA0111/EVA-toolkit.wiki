@@ -7,7 +7,8 @@ Open **⚙ Settings** (bottom left).
 | Choice | What it means |
 |---|---|
 | **PyTorch** | runs the networks directly. Starts immediately. |
-| **TensorRT** | faster: each network is compiled into an *engine* for your GPU and frame size. The first use of a model at a new size builds its engine (a minute or two, once); it's kept in `engines\` and reused. |
+| **DirectML** | for AMD and Intel graphics cards (and any DirectX 12 GPU). Pick the card in the same place. Each network is exported to ONNX once per picture size and kept in `engines\`. Slower than TensorRT. |
+| **TensorRT** | NVIDIA only, faster: each network is compiled into an *engine* for your GPU and frame size. The first use of a model at a new size builds its engine (a minute or two, once); it's kept in `engines\` and reused. |
 
 If a model can't be built as a TensorRT engine at a precision, that is remembered and the app falls back
 automatically, so a failed build isn't retried on every start.
@@ -24,8 +25,8 @@ preview of a source repeats its analysis, and TensorRT engines are rebuilt on fi
 
 ## Dependencies
 
-The **Dependencies** button (bottom left) opens the window from [[Installation]] at any time: check the
-components, repair one, or add the optional vsview.
+**Settings → Dependencies → Open Dependencies…** opens the window from [[Installation]] at any time: check the
+components, repair one, add the optional vsview, or change the graphics card the packages are installed for.
 
 ## Updates
 

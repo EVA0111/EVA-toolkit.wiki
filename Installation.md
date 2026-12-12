@@ -5,14 +5,15 @@ EVA toolkit is **portable**: it runs from its own folder, installs nothing into 
 ## What you need
 
 * Windows 10 or 11, 64-bit.
-* An **NVIDIA GPU** with a current driver. An RTX 20-series card or newer is recommended. Without a CUDA GPU the
-  neural stages fall back to the CPU and are very slow.
+* An **NVIDIA GPU** with a current driver (RTX 20-series or newer recommended): fastest, with TensorRT.
+  **AMD and Intel GPUs** work through DirectML, which is slower than TensorRT (DUAL models need NVIDIA). The Dependencies window has a
+  *Graphics card* choice and installs the matching package set. Without a GPU the neural stages fall back to the CPU and are very slow.
 * About **10 GB** of free disk space for the app and its components, plus room for work files of long episodes.
 * An internet connection for the first start.
 
 ## Download and first start
 
-1. Download **`EVAtoolkit-v0.43.zip`** from the
+1. Download **`EVAtoolkit-v0.46-alpha.zip`** from the
    [Releases page](https://github.com/EVA0111/EVA-toolkit/releases) (about 0.5 GB).
 2. **Unpack the whole zip** (right-click → *Extract All*) to any folder: another drive or a USB disk is fine.
    A path without unusual characters is safest. Don't start it from inside the zip: the launcher will tell you

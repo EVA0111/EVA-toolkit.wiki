@@ -25,8 +25,9 @@ With **TensorRT**, the first use of each model at a new frame size builds an eng
 VFR sources also run an analysis pass the first time. Both are cached.
 
 ### Everything is very slow
-Check that an NVIDIA GPU is used: the self-test line *"CUDA GPU"* must show your card. Without CUDA the networks
-run on the CPU. Update the NVIDIA driver if CUDA isn't found.
+Check that a GPU is used: the self-test line *"CUDA GPU"* must show your card. Without CUDA the networks
+run on the CPU. Update the NVIDIA driver if CUDA isn't found. On an AMD or Intel card choose **DirectML** in Settings and
+the matching *Graphics card* in the Dependencies window.
 
 ### The audio sync check says "inconclusive"
 Those check points were silent or a steady tone. It isn't an error. An offset of *0.0 ms* means exact sync.
