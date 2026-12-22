@@ -2,42 +2,23 @@
 
 ## Crop
 
-**Auto** finds black bars (letterbox, pillarbox, the 8-px side bars of most DVDs) and up to 4 more lines of dim
-analog edge, rounded to even values. A typical DVD result is 12–18 px in total horizontally. You can set Left /
-Right / Top / Bottom by hand.
+**Auto** finds black borders and the dark edge lines of analog masters. You can also type left, right, top and bottom.
 
-The output keeps the correct shape: anamorphic files get the exact display size of the cropped picture, and
-square-pixel sizes are computed from it (e.g. 1440×1080 becomes 1418×1080).
+The shape of the picture stays right: the display size and all square-pixel sizes are calculated from the cropped picture.
 
 ## Shape and size
 
-| Setting | Meaning |
+| Setting | What it does |
 |---|---|
-| Aspect ratio | **From the disc**, 4:3, 16:9 or Custom (1.85, 2.35, 16/10 …): the shape of the whole uncropped frame when shown |
-| Size | **Keep** 720×480 / 720×576 (anamorphic), square pixels SD, 540p, 720p, 1080p, or **Custom** width × height. With *Keep shape* on the width follows the aspect ratio; off, any width is allowed and a note shows the stretch. |
-| Resizer | see below |
+| Aspect ratio | **From the disc**, 4:3, 16:9 or your own (1.85, 2.35, 16/10 …) |
+| Size | **Keep 720x480 / 720x576** leaves the size as it is on the disc; the player stretches it. Or square pixels: SD, 540p, 720p, 1080p, or your own |
+| Resizer | how the picture is scaled. Used only when the size changes, or after an AI upscale |
 
-### Resizers
-
-| Resizer | Character |
-|---|---|
-| **Spline36** (default) | balanced |
-| Spline64 / Spline16 | sharper / softer |
-| Lanczos2 / 3 / 4 | sharp, slight ringing |
-| Bicubic Catmull-Rom, Bicubic sharp | sharp |
-| Bicubic Mitchell, B-spline, Hermite | soft, no ringing |
-| Bicubic with your own b / c | b 0 / c 0.5 = Catmull-Rom |
-| Robidoux (normal / sharp / soft) | balanced, low ringing |
-| Magic Kernel Sharp 2021 / 2013 | sharp, clean |
-| **NNEDI3 + Spline36** | edge-directed doubling first: best for upscaling line art |
-| **EWA Lanczos / EWA Lanczos sharp / EWA Robidoux sharp** | circular (2D) filters on the GPU: smooth diagonals |
-| Bilinear, Point | for special cases |
+**Which resizer?** *Spline36* is a good default. *NNEDI3 + Spline36* is best for enlarging drawings without an AI model. *Spline64*, *Lanczos* and
+*Bicubic Catmull-Rom* are sharper, *Bicubic Mitchell* and *Hermite* softer. The *EWA* ones run on the graphics card and draw smooth
+diagonals.
 
 ## Sharpen & lines
 
-Luma and chroma sharpening (method, radius) and **Line darkening** for thin, faded outlines. Use them sparingly:
-the repairs already keep the disc's own sharpness.
-
-## Order of Colour and Crop & size
-
-The two steps can be **dragged** in the left rail to swap their processing order.
+Sharpening for brightness and colour, and **line darkening** for pale outlines. It runs after resizing. Use a little; the repairs already keep
+the sharpness of the disc.

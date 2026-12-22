@@ -1,58 +1,75 @@
 # Troubleshooting
 
-### "EVA toolkit is running from inside the zip file"
-Unpack the whole zip first (right-click → *Extract All*), then start `EVA toolkit.exe` in the unpacked folder.
+## Starting and installing
 
-### "Parts of EVA toolkit are missing next to this file"
-The folder is incomplete. Unpack the whole download again, keeping all folders together.
+**"EVA toolkit is running from inside the zip file"**
+Unpack the whole zip first (right-click, *Extract All*).
 
-### The Dependencies window seems stuck
-The PyTorch / TensorRT step downloads about 5.3 GB. Watch the row's clock and the line under the progress bar:
-while they change, it's working. On a slow connection this step can take a long time. If it really fails,
-press **Download and install** again; finished parts are kept.
+**"Parts of EVA toolkit are missing next to this file"**
+Unpack the download again and keep all folders together.
 
-### "Not enough free space on this drive"
-The first install needs about 9 GB on the drive where the app folder is. Free some space, or move the folder to
-another drive (it's portable).
+**The Dependencies window seems to hang**
+The package row downloads up to 5.3 GB. While its clock and the line below change, it is working. If it fails, press **Download and install** again;
+finished parts are kept.
 
-### "No playable titles on this disc" / "This ffmpeg cannot read DVDs"
-The disc reader is part of ffmpeg's *full* build. Open **Dependencies**: if ffmpeg shows *update needed*, press
-**Download and install**. If the disc still shows no titles, it may be damaged or copy-protected in a way ffmpeg
-can't read. Copy it to an `.iso` or `VIDEO_TS` folder with your usual tool first.
+**"Not enough free space on this drive"**
+The first install needs about 9 GB on the drive the app is on. Move the folder to another drive if you like.
 
-### The first preview or export is slow
-With **TensorRT**, the first use of each model at a new frame size builds an engine (a minute or two, once).
-VFR sources also run an analysis pass the first time. Both are cached.
+**"Your NVIDIA driver is too old"**
+Update it to 580 or newer from [nvidia.com/drivers](https://www.nvidia.com/drivers), then start again.
 
-### Everything is very slow
-Check that a GPU is used: the self-test line *"CUDA GPU"* must show your card. Without CUDA the networks
-run on the CPU. Update the NVIDIA driver if CUDA isn't found. On an AMD or Intel card choose **DirectML** in Settings and
-the matching *Graphics card* in the Dependencies window.
+**"… is too old for this choice"**
+GeForce GTX 10 and older cards can't use the NVIDIA packages. Choose **DirectML** in the *Graphics card* row.
 
-### The audio sync check says "inconclusive"
-Those check points were silent or a steady tone. It isn't an error. An offset of *0.0 ms* means exact sync.
+**The Dependencies window opened after an update**
+The new version needs a package you don't have yet. Press **Download and install**; only that part is downloaded.
 
-### Film parts judder (VFR)
-Some film sections were kept at 30p. Raise **Fine-tune IVTC ▾ → Video threshold** to 2–4 (see [[Repair]]).
+## Speed
 
-### Clean frames get softened / combing slips through
-**Fine-tune IVTC ▾ → Combed pixels per block (MI)**: raise it (100–160) if clean frames get softened, lower it
-(40–60) if combing slips through.
+**The first preview or export takes long**
+With TensorRT, each model builds an engine once for each picture size. VFR videos are also analysed once. Both are kept.
 
-### Still stuck?
-Use **Help → Report a problem** (it writes one small zip: the log, your settings and a screenshot) and open an [issue](https://github.com/EVA0111/EVA-toolkit/issues) with the zip (look inside
-first: it contains frames of your video), the log, and what you expected to see.
+**Everything is very slow**
+Look at the badge at the top. If the models run on the processor, open *Settings*: choose TensorRT for NVIDIA, DirectML for AMD and Intel. Also check that
+the *Graphics card* in *Settings > Dependencies* fits your card.
 
-### A filter from the library says it cannot run
-Some plugins need a partner clip, a specific format or a GPU runtime. The library hides untested ones behind
-"Show untested"; plugins built for the old VapourSynth API 3 do not load at all. A **✕** on a step never breaks the
-chain: a deleted step just does nothing (press **Restore** to bring it back).
+**An AI model is too slow**
+Measure its [[Precision options]]. *Balanced* is often about twice as fast as *Exact*.
 
-### The Dependencies window stops with "tar.exe: LZMA codec is unsupported"
-Fixed in v0.43. On some Windows 10 builds the built-in `tar` cannot open `.7z` archives (ffmpeg, MKVToolNix). v0.43 uses an installed
-7-Zip, or downloads 7-Zip's small official extractor, and continues. On v0.42: install [7-Zip](https://www.7-zip.org) and press
-*Download and install* again, or update to v0.43.
+## Picture
 
-### The self-test says fft3dfilter.dll or composite.dll does not load
-They need FFTW (`libfftw3f-3.dll`). v0.43 ships it in `my_filters\plugins\_libs`.
+**Film parts judder**
+Set *Fine-tune > Video threshold* to 2 to 4 in *Telecine & interlacing*, or use *CFR 24p*.
 
+**Combing is left**
+Set *Combing repair* to **Thorough**. For single spots like mouths, switch on **Small combing**. For one broken frame press `X`. More in [[Laserdisc and tape]].
+
+**Clean frames got softer**
+Raise *Fine-tune > Combed pixels per block (MI)* to 100 to 160.
+
+**A model gives a black, white or washed-out picture**
+Open the model in the Models window and change **Picture values**. When red and blue are swapped, change **Colour order**. When it is black only with
+TensorRT, choose *Exact* or *BF16* under **Speed and precision**.
+
+**A model says "Can't be used here"**
+The reason is next to it. The list of what works is in [[AI models and engines]].
+
+## Discs and files
+
+**"No titles found" on a disc**
+The disc may be damaged or copy-protected. Copy it to an `.iso` or a `VIDEO_TS` folder with your usual program first.
+
+**"This ffmpeg cannot read DVDs"**
+Your own ffmpeg is used and lacks the disc reader. Let *Settings > Dependencies* install ffmpeg.
+
+**The sound check says "inconclusive"**
+The five points were silent or had a steady tone. That is not an error.
+
+**A file ends with `.part.mkv`**
+The export was stopped before it was complete. Delete it and export again.
+
+## Still stuck?
+
+**Help > Report a problem…** makes a small zip with the log, your settings and a screenshot. Open an
+[issue](https://github.com/EVA0111/EVA-toolkit/issues), attach it, and write what you expected to see. Look inside the zip first: it can contain
+frames of your video.

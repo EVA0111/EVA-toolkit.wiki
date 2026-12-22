@@ -1,61 +1,58 @@
 # Installation
 
-EVA toolkit is **portable**: it runs from its own folder, installs nothing into Windows, and needs no admin rights.
+EVA toolkit runs from its own folder. It installs nothing into Windows and needs no admin rights.
 
 ## What you need
 
-* Windows 10 or 11, 64-bit.
-* An **NVIDIA GPU** with a current driver (RTX 20-series or newer recommended): fastest, with TensorRT.
-  **AMD and Intel GPUs** work through DirectML, which is slower than TensorRT (DUAL models need NVIDIA). The Dependencies window has a
-  *Graphics card* choice and installs the matching package set. Without a GPU the neural stages fall back to the CPU and are very slow.
-* About **10 GB** of free disk space for the app and its components, plus room for work files of long episodes.
-* An internet connection for the first start.
+| | |
+|---|---|
+| Windows | 10 or 11, 64-bit |
+| NVIDIA | GeForce GTX 16 / RTX 20 or newer, with driver **580 or newer**. Fastest: the models run through TensorRT |
+| AMD, Intel, older NVIDIA | through **DirectML**. Slower |
+| No graphics card | works, but the AI steps are very slow |
+| Disk | about 10 GB, and room for the work files of long episodes |
+| Internet | for the first start |
 
-## Download and first start
+## First start
 
-1. Download **`EVAtoolkit-v0.46-alpha.zip`** from the
-   [Releases page](https://github.com/EVA0111/EVA-toolkit/releases) (about 0.5 GB).
-2. **Unpack the whole zip** (right-click → *Extract All*) to any folder: another drive or a USB disk is fine.
-   A path without unusual characters is safest. Don't start it from inside the zip: the launcher will tell you
-   to unpack it first.
-3. Start **`EVA toolkit.exe`**.
-4. The **Dependencies** window opens and lists what the engine still needs:
+1. Download the big **`EVAtoolkit-….zip`** from the [latest release](https://github.com/EVA0111/EVA-toolkit/releases/latest) (about 0.5 GB).
+   The small `-code-b…` zip is only for the app's own updater.
+2. **Unpack the whole zip** (right-click, *Extract All*) into any folder. Another drive or a USB disk is fine.
+3. Start **`EVA toolkit.exe`**. The **Dependencies** window opens and lists what is missing.
+4. Check **Graphics card**. The app picks the right choice for your PC:
 
-   | Part | What it's for | Download |
+   | Choice | For | Download |
    |---|---|---|
-   | Python 3.12 | runs the engine | ~15 MB |
-   | PyTorch, TensorRT, VapourSynth + plugins | the neural networks (CUDA 13), GPU engines, video filters | ~5.3 GB |
-   | ffmpeg (full build) | reads discs and files, encodes the result | ~76 MB |
-   | MKVToolNix | puts video, audio and subtitles together | ~31 MB |
-   | vsview *(optional)* | frame-accurate preview window | ~700 MB |
+   | NVIDIA GeForce / RTX | GTX 16, RTX 20 and newer | about 5.5 GB |
+   | Other AMD, Intel or older NVIDIA graphics (DirectML) | everything else | about 1 GB |
+   | AMD (ROCm) | Radeon RX 7000 / 9000. **Not tested on a real card yet**; choose DirectML if it doesn't work | about 3 GB |
 
-5. Press **Download and install**. Each row shows its progress and a running clock. The big package step takes a
-   while (PyTorch and TensorRT are most of the 5.5 GB). Everything goes into the `runtime\` folder next to the app.
-6. When everything shows **installed**, press **Start EVA toolkit**.
+5. Press **Download and install**. Each row shows its progress and a running clock. The package row takes longest.
+6. When every row says **installed**, press **Start EVA toolkit**.
 
-Everything is downloaded from its official source: python.org's package on NuGet, download.pytorch.org,
-NVIDIA's package index, PyPI, gyan.dev (ffmpeg) and mkvtoolnix.download.
+What is downloaded, always from the official sites: Python 3.12, PyTorch, VapourSynth with its plugins, TensorRT (NVIDIA) or ONNX Runtime
+(DirectML), ffmpeg and MKVToolNix. Two parts are optional: **vsview** (a frame-accurate preview window, 700 MB) and **AviSynth+**
+(for AviSynth scripts, 19 MB).
 
-If a download fails or you press **Cancel**, press **Download and install** again: finished parts are kept.
+If a download fails or you press **Cancel**, press **Download and install** again. Finished parts are kept.
 
-## Optional: check this PC
+## Windows warns about the program
 
-Run **`Self-test.bat`** in the app folder. It makes its own short test videos and runs every stage on them:
-packages and tools, every model, every cleanup and stabilizer method, and three exports. A healthy install ends
-with *"65 of 65 checks passed"*. It takes a few minutes, longer the first time a neural model is used.
+`EVA toolkit.exe` is a small starter without a paid signature, so Windows may show *"Windows protected your PC"*. Choose *More info*, then
+*Run anyway*, if you trust the download. Its source is
+[`tools/launcher.cs`](https://github.com/EVA0111/EVA-toolkit/blob/main/tools/launcher.cs).
 
-## Updating
+## Check this PC (optional)
 
-Download the new zip and unpack it over the old folder, or into a new folder and move `runtime\` across.
-On the next start the app compares what is installed with what the new version needs. Anything outdated shows
-**update needed** in the Dependencies window, and only that part is downloaded again.
+`Self-test.bat` in the app folder makes its own short test videos and runs every step on them. It ends with *"… of … checks passed"*.
+It takes some minutes, the first time longer.
 
-## Removing it
+## Updates
 
-Delete the folder. Nothing else was installed.
+The app asks when there is a new version. **Update now** downloads it, installs it over the folder and starts the app again. Your settings,
+engines, own filters and the installed packages stay. After a bigger update the Dependencies window can open once to add something new.
+More in [[Settings and engines]].
 
-## Windows SmartScreen / antivirus
+## Remove it
 
-`EVA toolkit.exe` is a small launcher compiled from [`tools/launcher.cs`](https://github.com/EVA0111/EVA-toolkit/blob/main/tools/launcher.cs).
-It isn't code-signed, so Windows may show *"Windows protected your PC"* on the first start. Choose
-*More info* → *Run anyway* if you trust the download.
+Delete the folder.

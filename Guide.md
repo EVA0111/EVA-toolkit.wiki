@@ -1,91 +1,87 @@
-# EVA toolkit: an easy guide
+# Guide
 
-From a disc or a video file to a restored file, in eight steps. The pictures use a made-up test clip, so nothing
-personal is in them.
+From a disc to a restored file. The pictures show a drawn test clip with typical DVD faults, not a film.
 
-> **Tip:** you never have to touch every setting. Press the **Auto** / **Analyze** buttons, look at the preview, and
-> only change what you don't like.
+> You don't have to know every setting. Press **Analyze** and the **Auto** buttons, compare before and after, and change only what you
+> don't like.
 
-## 1. Start
+## 1. Open a video
 
-Start `EVA toolkit.exe`. On the very first start the **Dependencies** window installs what the engine needs (about
-5.5 GB, one click, nothing goes outside the folder). See [[Installation]].
+Drop a file on the window, or press **Open file…** or **Open DVD / Blu-ray folder…**. DVDs (`.iso`, `VIDEO_TS`), Blu-ray folders, video files
+and pictures work.
 
-![The start screen](https://raw.githubusercontent.com/EVA0111/EVA-toolkit/main/docs/guide/g01-start.png)
+![The start page](https://raw.githubusercontent.com/EVA0111/EVA-toolkit/main/docs/guide/g01-start.png)
 
-The window has three parts:
+A disc shows its titles first. The longest one is selected; press **Import title**. The app copies it without any loss to an `.mkv`.
+Long titles are split into **episodes** by their chapters. **One episode** takes the whole title. More: [[Source and episodes]].
 
-* **Left:** *Media* (your sources and episodes) and *Presets* (saved settings).
-* **Middle:** the preview with **Before / After / Split / Side by side / A-B**, and the **Timeline** underneath.
-* **Right:** the **Inspector**. The three tabs at the top are the steps: **Filtering → Colour → Deliver**.
+## 2. The window
 
-## 2. Open a source
+* **Top:** the three pages, in order: **Filtering**, **Colour**, **Deliver** (keys `1` `2` `3`).
+* **Left:** *Media* (the file and its episodes) and *Presets*.
+* **Middle:** the picture, and the **Timeline**, **Queue** and **Log** under it.
+* **Right:** the settings of the page you are on.
 
-Drop a DVD (`.iso`, `VIDEO_TS`), a Blu-ray, a video file or an image onto the window, or press **Open file…**.
-For a disc, choose the title (the longest is picked for you) and press **Import**.
+A new video starts with every AI step off. Nothing is changed and no engine is built until you say so.
 
-![A source is open](https://raw.githubusercontent.com/EVA0111/EVA-toolkit/main/docs/guide/g02-opened.png)
-
-The left side now shows what the file is (NTSC / PAL, size, aspect, length, chapters). Long files are split into
-**episodes** from their chapters; check them and press **One episode** if you want the whole thing.
+**NVIDIA card?** Open **⚙ Settings** and set *Run on* to **TensorRT**. It is about twice as fast as PyTorch, which is set at the start.
 
 ## 3. Press Analyze
 
-In **Filtering**, the first group is **Telecine & interlacing**. Press **Analyze**: it looks at the picture (not only
-at the flags), tells you whether it is progressive, telecined or interlaced, and sets the frame rate and the
-repairs for you. After that you can press **Auto** on any other group.
+On **Filtering**, press **Analyze** at *Telecine & interlacing*. It looks at the picture and finds out whether the video is progressive,
+telecined film or real interlaced video. It sets the frame rate, the field order and the repairs.
 
-![A step opened](https://raw.githubusercontent.com/EVA0111/EVA-toolkit/main/docs/guide/g03-step.png)
+## 4. Press Auto on the other steps
 
-Every step shows its name, a one-line summary of what it is set to, and an **Auto** button. Click the header to open
-its settings. The steps run from top to bottom: Telecine → Composite artifacts (dot crawl, rainbows) → Compression
-(MPEG blocks) → Halos → Colour alignment → Crop → Stabilizer → Shape and size → Sharpen. Drag a step by its ⠿ handle
-to run it at another point.
+Press **Auto** on the steps you want: *Composite artifacts*, *Compression*, *Halos*, *Colour alignment*, *Crop* and *Temporal stabilizer*.
+Each one measures your video, sets itself and writes in green what it found. A step your video doesn't need stays off.
 
-## 4. Look at the result
+![After Analyze and Auto](https://raw.githubusercontent.com/EVA0111/EVA-toolkit/main/docs/guide/g02-opened.png)
 
-Use **Before / After / Split** above the picture, step through frames with the arrow keys, or press **Play**.
-**Preview in vsview** opens a frame-accurate preview window.
+Click a step to open its settings. The steps run from top to bottom. What each setting does: [[Repair]].
+
+![One step open](https://raw.githubusercontent.com/EVA0111/EVA-toolkit/main/docs/guide/g03-step.png)
+
+## 5. Compare
+
+**Before**, **After**, **Split** and **Side by side** are above the picture. Click the picture to zoom in there. The arrow keys go one frame
+back or forward, `Space` plays.
 
 ![Split view](https://raw.githubusercontent.com/EVA0111/EVA-toolkit/main/docs/guide/g06-split.png)
 
-## 5. Make it yours: delete steps, add filters
+To compare two settings, press **+ Snapshot**, change something, then choose **A / B**.
 
-You decide what runs.
+## 6. Add more (optional)
 
-* **Delete a step:** hover its header and press **✕** (or **Delete all steps** at the bottom to start empty).
-  A deleted step does nothing until you press **Restore**. *Analyze* stays available.
-* **Add a filter:** press **+ Add a filter** (or **+ Add a model** for an AI model).
+**+ Add** opens a list with a filter, an AI model or your own code. What you add becomes a step of its own that you can drag to another place.
 
-![Deleted steps](https://raw.githubusercontent.com/EVA0111/EVA-toolkit/main/docs/guide/g04-delete.png)
+![The filter window](https://raw.githubusercontent.com/EVA0111/EVA-toolkit/main/docs/guide/g05-library.png)
 
-The **filter library** has over 450 filters: denoise, deband, dehalo, sharpen, anti-aliasing, deinterlace,
-stabilize, resize, colour and more, with search, categories and a before / after of the frame you are looking at.
-Double-click a card to add it. Your own Python filters and code go in **Your own filters**.
+To run a step on only one scene, drag it onto the Timeline. More: [[Filter library]], [[AI models and engines]], [[Timeline and ranges]].
 
-![The filter library](https://raw.githubusercontent.com/EVA0111/EVA-toolkit/main/docs/guide/g05-library.png)
+## 7. Colour (optional)
 
-Added filters appear as groups in the list. Drag them to where they should run. Drag any step or filter onto the
-**Timeline** to make it run on only a part of the video.
+**Auto colour** repairs black and white levels and colour casts of the transfer. Wheels, curves, LUTs and layers are for your own look.
+More: [[Colour]].
 
-## 6. Colour
+![The Colour page](https://raw.githubusercontent.com/EVA0111/EVA-toolkit/main/docs/guide/g07-colour.png)
 
-The **Colour** tab: scopes, levels, wheels, curves, LUTs and **adjustment layers** on the Timeline. **Auto colour**
-and **Auto white balance** do the first pass.
+## 8. Deliver
 
-![The Colour tab](https://raw.githubusercontent.com/EVA0111/EVA-toolkit/main/docs/guide/g07-colour.png)
+Choose an encoder (x264 is a good start), the quality and the folder, and press **Add to queue**. The app checks first whether a file
+would be overwritten or the drive is nearly full. Then start the **Queue**.
 
-## 7. Deliver
+![The Deliver page](https://raw.githubusercontent.com/EVA0111/EVA-toolkit/main/docs/guide/g08-deliver.png)
 
-The **Deliver** tab: encoder (x264, x265, SVT-AV1, NVENC, ProRes, FFV1…), quality, audio, and the output folder.
-Press **Add episode to the queue**, then open the **Queue** tab and start it. When an episode finishes, the log shows
-the audio and picture sync checks.
+At the end the log shows the sound check: *0.0 ms* means exactly in sync. More: [[Export]].
 
-![The Deliver tab](https://raw.githubusercontent.com/EVA0111/EVA-toolkit/main/docs/guide/g08-deliver.png)
+## A whole series
 
-## 8. If something goes wrong
+Set up one episode, then **Copy settings to all**, or save them as a **Preset** for the next disc. Settings are also kept for each file and
+come back when you open it again.
 
-* **Help → Report a problem** writes a small zip (the log, your settings, a screenshot) you can attach to an issue.
-  Look inside before you share it: it can contain frames of your video.
-* **Settings (⚙)** has the TensorRT / PyTorch choice, the temp folder and the update check.
-* More in the [wiki](https://github.com/EVA0111/EVA-toolkit/wiki).
+## Something looks wrong?
+
+**Help > Report a problem…** writes one small zip with the log, your settings and a screenshot for an
+[issue](https://github.com/EVA0111/EVA-toolkit/issues). Look inside before you share it: it can contain frames of your video.
+See also [[Troubleshooting]].

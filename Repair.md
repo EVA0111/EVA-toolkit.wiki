@@ -1,94 +1,84 @@
 # Repair
 
-Repair is the **Filtering** tab. It is one list of steps: Telecine & interlacing, Composite artifacts, Compression,
-Halos, Colour alignment, Crop, Temporal stabilizer, Shape and size, Sharpen & lines. Each shows its name, a one-line
-summary and an **Auto** button (Telecine has **Analyze**). Click a header to open the step. Nothing runs by itself when
-a file opens: press **Analyze** first, then the Autos you want, and change any value afterwards.
+The **Filtering** page is one list of steps. They run from top to bottom. Each step has a name, a line that says how it is set, and an
+**Auto** button (*Telecine & interlacing* has **Analyze**). Click a step to open it. A green edge means it is on.
 
-## Your steps, your order
+![The step list](https://raw.githubusercontent.com/EVA0111/EVA-toolkit/main/docs/guide/g02-opened.png)
 
-* **Analyze** (Telecine & interlacing) looks at the picture (not only the flags): progressive, telecined or
-  interlaced, then frame rate, field order, ICP fix and repairs, and for VFR the VFR analysis.
-* **Move a step:** drag its ⠿ handle. Telecine and Composite artifacts always run first; the rest can be reordered.
-* **Delete a step:** hover its header and press **✕**. A deleted step does nothing (its settings are ignored) until you
-  press **Restore**; the **Analyze** button stays. **Delete all steps** (next to **+ Add a filter**) empties the list so
-  you can build your own; **Restore deleted steps** puts them all back. Deleting Telecine treats the source as
-  progressive (frames exactly as the disc has them); deleting Shape and size keeps the disc's own size.
-* **Add your own:** **+ Add a filter** ([[Filter library]]) and **+ Add a model** ([[AI models and engines]]) make
-  groups. Drag a group between the steps: it runs there, even instead of the IVTC. Filters placed after a deleted
-  step still run.
-* **Run on a part only:** drag a step or group onto the [[Timeline and ranges]].
+## Working with the list
 
-The usual order is: crawl and rainbow cancellation → IVTC / PAL handling → comb safety net → MPEG repair → crawl and
-rainbow averaging → halo removal → colour shift and bleed → crop → stabilizer → resize → sharpen, then the Colour tab's
-correction, then encode → mux → sync checks.
+* **Auto** measures your video, sets the step and writes in green what it found. You can change everything afterwards.
+* **Move** a step by its ⠿ handle. *Telecine & interlacing* and *Composite artifacts* always run first.
+* **Delete** a step with the ✕ that appears when the mouse is on it. **Restore** brings it back.
+* **+ Add** puts in a filter, an AI model or your own code ([[Filter library]], [[AI models and engines]]). Each one is a step of its own: drag
+  it where it should run, switch it off, or open its **⋯** menu to change, duplicate, rename or remove it.
+* **Applies to: Ranges** runs a step on parts of the video only. You can also drag it onto the Timeline ([[Timeline and ranges]]).
+* **Find a setting** searches all three pages and the Settings.
+
+A new video starts with every AI step off.
 
 ## Telecine & interlacing
 
-**NTSC (29.97)**, most film and anime DVDs are telecined 24p:
+Film on an NTSC disc is stored as interlaced video at 29.97 frames a second. This step gives the 24 film frames back.
 
-| Setting | Choices |
+| Setting | What it does |
 |---|---|
-| Frame rate | **VFR**: 24p film stays 24p, true 30p parts (credits, CG, video effects) stay 30p (two passes). **CFR**: constant 23.976 fps (one pass); 30p parts lose 1 in 5 frames. Auto picks VFR only when it finds real video-rate sections. |
-| Field order | TFF / BFF, read from the file (NTSC DVDs are almost always TFF) |
-| Combing repair | what happens to frames that stay combed after field matching: **NNEDI3** (recommended), **Bwdif** (softer), **Strong** (more sensitive + Vinverse), Off |
-| Unmatched frames | frames field matching can't clean (video titles over film, orphan fields at cuts): **AI (CombNet), only the combed areas** (best), NNEDI3 + Bwdif in the combed areas, or the whole frame |
-| ICP fix | for discs whose colour was subsampled as if progressive: colour ghosts trail moving objects in the frames IVTC assembles. Auto switches it on when it finds this. |
-| Anti-aliasing | AANet smooths stair-stepped outlines: Off, on rebuilt areas only, or the whole picture |
-| Blend removal | for sources with blended frames (ghost images): Off, replace by the nearer clean frame, or by a motion-interpolated frame |
+| Picture | *Progressive* leaves the frames alone. *Interlaced / telecined* matches the fields. **Analyze** decides by looking at the picture |
+| Frame rate | **CFR 24p**: film at a constant 23.976. **VFR 24/30p**: film parts at 24, true video parts (credits, effects) at 30. **60p**: for shows shot on video |
+| Field order | top or bottom field first |
+| Combing repair | for frames that stay combed after matching. **NNEDI3** is recommended. **Thorough** also finds faint combing at cuts, in pans and in credits, and is slower. **Bwdif** is softer, **Strong** more sensitive |
+| Unmatched frames | frames where the second field doesn't exist, often at cuts. **AI (CombNet)** or **NNEDI3 + Bwdif** rebuild only the combed areas |
+| ICP fix | for discs with colour ghosts behind moving things. **Analyze** switches it on when it finds them |
+| Anti-aliasing | smooths stair-steps: on rebuilt areas only, on the whole picture, or on thin sloped lines only |
+| Blend removal | for sources with double pictures, made by a bad standards conversion: a nearby clean frame, or a new one made from its neighbours |
 
-**Fine-tune IVTC ▾** opens the field-matching thresholds: comb threshold (cthresh), combed pixels per block
-(MI), combed-frame repair (PP), duplicate threshold and video threshold. Raise the **video threshold** (2–4) if
-film parts are wrongly kept at 30p (judder).
+*Small combing*, *Field jitter*, *Analog dropouts*, *Video overlays* and *Replaced frames* are explained in [[Laserdisc and tape]]. **Replaced
+frames** helps with DVDs too: press `X` on a broken frame.
 
-**PAL (25)**: **PAL type** Auto-detect checks moving frames and picks *Progressive* (unchanged),
-*Field-shifted → field match 25p* (common on PAL anime), *Interlaced → 50p* (QTGMC, smooth) or
-*Interlaced → 25p*. The field order is detected from the picture itself, since file flags are often wrong.
-Dot crawl cleaning is NTSC-only.
+**Fine-tune** has the limits of the field matching. The two most useful:
+
+* **Video threshold**: raise it to 2 to 4 when film parts are kept at 30p and judder.
+* **Combed pixels per block (MI)**: raise it (100 to 160) when clean frames get softer, lower it (40 to 60) when combing stays.
+
+**PAL (25 fps)** has its own choices: *Progressive* (nothing to do), *Field-shifted* (fields matched, common on anime), *Interlaced to 50p*
+and *Interlaced to 25p*. The field order is measured, because the flags on PAL discs are often wrong.
 
 ## Composite artifacts
 
-Dot crawl (a crawling checkerboard on edges) and rainbows (colour fringes) come from composite-video crosstalk in
-the master. They flip sign every frame.
+Dots that crawl along edges and rainbow colours on fine patterns come from composite video, where brightness and colour shared one cable.
 
-| Setting | Meaning |
+| Setting | What it does |
 |---|---|
-| Dot crawl, Rainbows | Off / Light / Normal / Strong. **Normal** = motion-compensated cancellation before IVTC + averaging after it (recommended). Light works on still areas only; Strong is for very heavy discs. |
-| AI cleanup | **Precise temporal** (5 frames, default) or **Precise** (single frame) removes dots and rainbows with a neural network; **Off** uses the classic filters only |
-| Composite decode | re-encodes the picture as a composite signal and decodes it again with a 3D comb filter. **Off is recommended**: it can shift colour and add halos on most masters. |
+| Dot crawl, Rainbows | Off, Light, Normal, Strong |
+| AI cleanup | **Precise temporal** looks at 5 frames. **Precise single-frame** looks at one; use it if the other leaves ghosts. **Off** uses the classic filters only |
+| Composite decode | makes the composite signal again and separates it better. *Off* is recommended: on most discs it shifts colour or adds light halos |
 
-Auto measures how strongly the picture flips from frame to frame and sets the levels. About 1.0 = clean,
-1.5+ = visible, 2.5+ = heavy.
-
-Jaggies baked into a field-based master (stair-stepped edges, e.g. Shin Hakkenden) are a different artifact and
-aren't removed here.
+Jagged lines that are part of the master are something else; try *Anti-aliasing*. Dot crawl cleaning is for NTSC only.
 
 ## Compression
 
-**MPEG repair** (BlockNet): Off / Light / Normal. Repairs the 8-px block grid, mosquito noise around lines and
-blocky, smeared colour. It undoes compression and isn't a denoiser: film grain stays. Auto measures the block grid;
-nearly every DVD lands on Light or Normal.
+Repairs 8-pixel blocks, noise around lines and blocky colour. **Auto** switches it on only where the block grid can really be seen. It also
+softens film grain a little, so leave it off when you don't need it.
 
 ## Halos
 
-Bright or dark rims next to outlines from analog edge enhancement, ringing and echoes.
+Bright or dark rims beside outlines, ringing, and the dark third line that some discs have outside the halo.
 
-* **Method**: **AI (HaloNet v3)** handles rims beside, above and below edges, one-sided rims, ringing and short
-  echoes. **Classic** (DeHalo_alpha style) clamps the overshoot.
-* **Strength**: 1.0 is the default; above 1 adds part of a second pass.
-
-Halo-free discs are left as they are; edge widths stay at the disc's own (no softening).
+* **AI · RepairNet** also removes the colour bleed in the same pass. **Classic** is a filter without AI.
+* **Strength** 1 is normal.
 
 ## Colour alignment
 
-DVD colour has half the resolution of the picture and is often shifted.
+A DVD stores colour at half size, and it often sits beside the lines.
 
-| Setting | Meaning |
+| Setting | What it does |
 |---|---|
-| Shift → right, Shift ↓ down | moves the colour onto the outlines, in luma pixels (+ = right / down). Auto measures it. |
-| Bleed fix | **AI ChromaNet** (best), strong (2 passes), light (60 %), the classic *Rebuild* filter, or *AWarp* (fast, mild) |
-| Clean white / black | removes the pink / green cast that thin white and black detail (lyrics, eye whites, outlines) picks up from neighbouring colours. On by default; saturated colours and pale surfaces aren't touched. |
+| Shift → right, Shift ↓ down | moves the colour, in pixels. **Auto** measures it |
+| Bleed fix | takes back colour that runs over the lines. **AI RepairNet** is best; the *Rebuild* filter and *AWarp* work without AI |
+| Clean white / black | takes the pink or green tint out of text, eye whites and outlines |
+| Colour steadying | see [[Laserdisc and tape]] |
 
-## Temporal stabilizer
+## The other steps
 
-See [[Temporal stabilizer]].
+* [[Temporal stabilizer]]: flicker, boiling and wobbling lines
+* [[Crop and size]]: black borders, aspect ratio, output size, sharpening

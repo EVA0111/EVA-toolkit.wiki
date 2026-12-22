@@ -1,25 +1,44 @@
 # Timeline and ranges
 
-The **Timeline** under the preview shows the episode as a filmstrip with a timecode ruler.
+The **Timeline** under the picture shows the episode as a film strip.
 
-| Tool | Key | Does |
-|---|---|---|
-| Selection | V | click a part, drag its edges |
-| Razor | C | cut at the click |
-| Ripple | R | cut and close the gap |
-| Hand / Zoom | H / Z | move / zoom the view |
+## Cut
 
-* **Del** cuts the selected part out (again: brings it back); **Q / W** cut from the edit before to the playhead /
-  from the playhead to the next edit; **Ctrl+K** makes an edit at the playhead; **↑ / ↓** jump between edits.
-* Export joins the kept parts exactly (each part is checked for sync, then appended).
-* **TC / FR** (click the big timecode) switches between timecode and frames.
+| Tool or key | What it does |
+|---|---|
+| Selection `V` | click a part, drag its edges |
+| Razor `C` | cuts where you click |
+| Ripple `R` | drag the edge of a part: what you take off is cut out |
+| Hand `H`, Zoom `Z` | move and zoom the view |
+| `Ctrl+K` | an edit at the playhead |
+| `Del` | takes the selected part out; again brings it back |
+| `Q`, `W` | cuts from the last edit to the playhead, or from the playhead to the next edit |
+| `↑`, `↓` | go to the previous or next edit |
 
-## Run a step or filter on a part only
+The export joins the parts you keep, frame-exact, and checks the sync of each one. **Clear edits** starts over.
 
-Drag a step, a filter or a model from the Filtering list onto the Timeline: it runs only on that **range**, which you
-can move and stretch. A new range is 1/30 of the episode long. Each range keeps its own settings.
+**IN** and **OUT** shorten the whole episode (`I` and `O` set them at the frame shown).
 
-## Adjustment layers
+## Other keys
 
-**+ Colour adjustment layer** adds a layer on the Timeline (and LUT layers for `.cube` files): a colour correction for
-that part only, with its own opacity. See [[Colour]].
+| Key | What it does |
+|---|---|
+| `←`, `→` | one frame; with `Shift` one second |
+| `Space` | play, pause |
+| `M` | bookmark this frame (★ on the Timeline) |
+| `X` | replace the frame shown by the next one, `Shift+X` by the one before ([[Laserdisc and tape]]) |
+| `F` | picture only |
+| hold `\` on the Colour page | the picture without your colours |
+
+Click the big time to switch between timecode and frame numbers.
+
+## A step on one part only
+
+Drag any step, filter or model from the list on the right onto the Timeline. It then runs only on that **range**. Move the range or drag its
+edges. Every range has its own settings, so one scene can have a stronger halo removal than the rest.
+
+The same is in each step under **Applies to: Ranges**.
+
+## Colour layers
+
+**+ Colour adjustment layer** puts a colour correction over one part of the video. See [[Colour]].

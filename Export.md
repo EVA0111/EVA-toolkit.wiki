@@ -1,49 +1,55 @@
 # Export
 
+The **Deliver** page.
+
+![The Deliver page](https://raw.githubusercontent.com/EVA0111/EVA-toolkit/main/docs/guide/g08-deliver.png)
+
 ## Video
 
-| Encoder | Use |
+| Encoder | Good for |
 |---|---|
-| **x264 (H.264)** | default; plays everywhere |
-| x265 (HEVC) | smaller files at the same quality, slower |
-| SVT-AV1 | smallest files, modern players |
-| NVENC H.264 / HEVC / AV1 | encoded on the NVIDIA GPU: fast |
-| ProRes | for editing |
-| FFV1 lossless, Ut Video lossless | for further processing (e.g. an AI upscale), large files |
+| **x264** | the default. Plays everywhere |
+| x265 | smaller files, slower |
+| SVT-AV1 | the smallest files, for new players |
+| NVENC H.264 / HEVC / AV1 | fast, on an NVIDIA card |
+| ProRes | editing programs |
+| FFV1, Ut Video | without any loss, for more processing later. Big files |
 
-Depending on the encoder: **Preset**, **Tune**, **Rate control** (quality / CRF or bitrate), **Bit depth**
-(8 / 10 bit), **Chroma** (4:2:0 …), **Keyframe interval** and **Extra arguments** passed to the encoder.
+For a DVD with x264, **quality (CRF) 14 to 18** can hardly be told from the original; lower is better and bigger. Use tune *animation* for cartoons and
+**10-bit** for smoother gradients.
 
-## Audio & file
+## Sound and file
 
-* **Audio**: by default every audio track is **copied bit-exact** (no re-encode), with its language. You can
-  re-encode it instead (codec and bitrate).
-* Subtitle tracks, chapters and font attachments are copied too.
-* **Folder**: where finished files go (`restored\` next to the source by default). **Open folder** shows it.
-* **Name pattern** (with several episodes): `{n}` = episode number, `{name}` = source name, e.g. `{name} - {n}`.
+* All sound tracks are **copied untouched**, with their languages. You can also convert them to FLAC, AAC or Opus.
+* Subtitles, chapters and fonts are copied.
+* **Folder** is `restored` next to the source, unless you change it.
+* **Name pattern** (with several episodes): `{name}` is the file's name, `{n}` the episode number.
 
-## Queue
+## The queue
 
-**Export** adds the selected episodes to the queue and works through them. **Stop** cancels the current one. The
-log (**Log ▴**) shows progress and each step.
+**Add to queue** checks first: does the file already exist, do two episodes have the same name, is the drive nearly full? You choose *Keep both*,
+*Replace* or *Cancel*.
 
-## Variable frame rate (VFR)
+Start the queue in the **Queue** tab. You can work on another episode while it runs. A waiting queue is kept when you close the app, and never
+starts by itself.
 
-With *Frame rate: VFR* (see [[Repair]]), film parts are 23.976 fps and video parts 29.97 fps in one file. The
-`.mkv` carries the exact timestamps; every modern player handles it.
+While it is written, a file is called `….part.mkv`. It gets its real name when it is complete, so a file without `.part` is always whole.
 
-For a later frame-by-frame process (AI upscaling): export **FFV1**, process the frames, then remux with the
-`timecodes.txt` from the episode's work folder:
+## The checks at the end
+
+The app compares the sound of the finished file with the source at five points, and writes the result into the log. *0.0 ms* is exactly in sync.
+*Inconclusive* means those points were silent; that is not an error.
+
+## Variable frame rate
+
+With **VFR 24/30p** ([[Repair]]), film parts have 24 and video parts 30 frames a second in one file, with exact times. Modern players handle
+that. If you want to process the frames in another program, export **FFV1** and put the times back afterwards with the `timecodes.txt` from the episode's work
+folder:
 
 ```
-mkvmerge -o out.mkv --timestamps 0:timecodes.txt -A upscaled.mkv -D Episode_01.mkv
+mkvmerge -o out.mkv --timestamps 0:timecodes.txt -A processed.mkv -D Episode_01.mkv
 ```
 
-## Audio sync check
+## Pictures
 
-After muxing, the first audio track is compared with the source at five points. The log shows the offsets
-(*0.0 ms* = exact). *"Inconclusive"* only means those spots were silent or a steady tone, so it isn't an error.
-
-## Images
-
-A still image is exported as a **16-bit PNG**.
+A still image is saved as a 16-bit PNG, never over the original.

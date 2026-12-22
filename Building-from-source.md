@@ -1,61 +1,69 @@
 # Building from source
 
-## Run from the code
+## Run it from the code
 
-You need Python 3.12, Node.js (for Electron), a *full* ffmpeg build (with the DVD-Video reader) and MKVToolNix.
+You need Windows, Python 3.12, Node.js, a *full* ffmpeg build (with the DVD reader) and MKVToolNix.
 
 ```powershell
 git clone https://github.com/EVA0111/EVA-toolkit.git
-cd DVDRestore\app
+cd EVA-toolkit\app
 npm install
 cd ..
 python -m pip install -r core\requirements.txt
 app\node_modules\electron\dist\electron.exe app
 ```
 
-ffmpeg / ffprobe and `mkvmerge` are found on PATH, in `C:\ffmpeg\bin`, in the usual MKVToolNix folder, or in
-`runtime\ffmpeg\` and `runtime\mkvtoolnix\`.
+ffmpeg and `mkvmerge` are found on PATH, in `C:\ffmpeg\bin`, in the usual MKVToolNix folder, or in `runtime\ffmpeg\` and `runtime\mkvtoolnix\`.
+`core\requirements.txt` has the exact versions a release is tested with.
 
-`core\requirements.txt` pins the exact versions the release was tested with. PyTorch comes from the PyTorch
-index (CUDA 13) and TensorRT from NVIDIA's index; the file sets both.
-
-## Self-test
+## Test
 
 ```powershell
 python tools\selftest.py
 ```
 
-## Make the release
+It makes its own short test videos and checks every step on them.
+
+## The code
+
+| Path | What it is |
+|---|---|
+| `app/main.js`, `app/deps.js`, `app/update.js` | the program around the window: engine start, Dependencies, updates |
+| `app/renderer/` | the window. `app.js` is the main part, `modellib.js` the Models window, `nodes.js` the steps you add, `timeline.js` the Timeline |
+| `core/server.py` | answers the window |
+| `core/runner.py` | opening, import, export, sync checks |
+| `core/vsgraph.py` | builds the VapourSynth chain from the settings |
+| `core/ldtools.py` | the laserdisc and tape tools |
+| `core/ustab.py` | the Universal stabilizer |
+| `core/anymodel.py`, `core/aiupscale.py` | read, check and run your AI models |
+| `core/mixes.py`, `core/enginetest.py` | the precision options and their measuring |
+| `core/nnbackend.py`, `core/*net.py` | the app's own networks on PyTorch, TensorRT and DirectML |
+| `core/eva/` | the `eva` package |
+| `models/` | network weights |
+| `tools/` | self-test, release build, starter and updater |
+
+## Make a release
+
+1. Set the version in `app/package.json`. It is written nowhere else.
+2. Write what is new into `docs/releases/<tag>.md`. This becomes the text of the release page; the app's update window shows its first lines.
+3. When models, plugins, Electron or packages changed, raise `BASE` in `tools/build_portable.py`. Copies with the same base get the small update, all
+   others the full one.
+4. Push, then push the tag:
+
+   ```powershell
+   git tag v1.2-alpha
+   git push origin v1.2-alpha
+   ```
+
+GitHub builds the zip files and the `eva` package and publishes the release. Changing a file in `docs/releases/` later updates the text of its release.
+
+To build it on your own PC:
 
 ```powershell
-python tools\build_portable.py dist\DVDRestore-v0.1-alpha --zip
+python tools\build_portable.py dist\EVAtoolkit-test --zip
+python tools\build_package.py
 ```
-
-This writes the release folder and `EVAtoolkit-v0.43-alpha.zip`:
-
-* `EVA toolkit.exe`: compiled from `tools\launcher.cs` with the C# compiler that comes with Windows
-* `app\`, `core\`, `models\`, `runtime\electron\`, `portable.json`, `README.md`, `Self-test.bat`
-
-At the end it scans the copy for personal paths, user names and e-mail addresses.
-
-`--full` also copies this PC's Python, ffmpeg and MKVToolNix into `runtime\`, for an offline copy (about 8 GB).
-
-## Layout of the code
-
-| Path | What |
-|---|---|
-| `app/main.js` | Electron main process: starts the backend, dialogs, the Dependencies window |
-| `app/deps.js` | the Dependencies installer (what is needed, where it comes from, checks) |
-| `app/renderer/` | the window (`index.html`, `app.js`, `styles.css`) and `deps.html` |
-| `core/server.py` | backend: JSON-line RPC with the window |
-| `core/runner.py` | probing, disc titles, import, export, mux, sync check |
-| `core/vsgraph.py` | the processing chain (builds the VapourSynth graph) |
-| `core/ustab.py` | the Universal temporal stabilizer |
-| `core/*net.py` | the neural network wrappers (HaloNet, ChromaNet, BlockNet, CombNet, AANet, ClipNet …) |
-| `core/nnbackend.py` | PyTorch / TensorRT backend |
-| `models/` | weights (+ network code some of them need) |
-| `tools/` | `selftest.py`, `build_portable.py`, `launcher.cs`, `make_icon.py` |
 
 ## Licence
 
-GPL-3.0. See [`LICENSE`](https://github.com/EVA0111/EVA-toolkit/blob/main/LICENSE).
+MIT, see [LICENSE](https://github.com/EVA0111/EVA-toolkit/blob/main/LICENSE). Plugins and some models have their own licences.

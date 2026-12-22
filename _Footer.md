@@ -1,1 +1,1 @@
-EVA toolkit v0.46 alpha · MIT · [github.com/EVA0111/EVA-toolkit](https://github.com/EVA0111/EVA-toolkit)
+[EVA toolkit](https://github.com/EVA0111/EVA-toolkit) · MIT License · [Download](https://github.com/EVA0111/EVA-toolkit/releases/latest) · [What is new](https://github.com/EVA0111/EVA-toolkit/releases)

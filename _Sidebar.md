@@ -1,27 +1,33 @@
 **[[Home]]**
 
-**Getting started**
-* [[Guide]] (with pictures)
+**Start**
 * [[Installation]]
-* [[Quick start]]
+* [[Guide]]
+* [[Troubleshooting]]
 
 **The window**
 * [[Source and episodes]]
 * [[Repair]]
+* [[Temporal stabilizer]]
+* [[Laserdisc and tape]]
+* [[Crop and size]]
+* [[Colour]]
+* [[Timeline and ranges]]
+* [[Export]]
+
+**Filters and models**
 * [[Filter library]]
 * [[AI models and engines]]
-* [[Timeline and ranges]]
-* [[Temporal stabilizer]]
-* [[Colour]]
-* [[Crop and size]]
+* [[Precision options]]
+
+**Scripts**
 * [[Script and vsview]]
-* [[Export]]
+* [[EVA in your own scripts]]
 
 **Reference**
 * [[Settings and engines]]
-* [[Troubleshooting]]
 * [[Folders and portable use]]
 * [[Building from source]]
 
 ---
-[Download](https://github.com/EVA0111/EVA-toolkit/releases) · [Issues](https://github.com/EVA0111/EVA-toolkit/issues)
+[Download](https://github.com/EVA0111/EVA-toolkit/releases/latest) · [Issues](https://github.com/EVA0111/EVA-toolkit/issues)

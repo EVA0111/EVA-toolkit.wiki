@@ -1,53 +1,45 @@
 # Script and vsview
 
-## Script step
+## The script behind your settings
 
-Everything EVA toolkit does is a **VapourSynth** script built from your settings. The Script step shows it:
+Everything the app does is a VapourSynth script. **</> Script** on the Filtering page shows it.
 
-* **Check**: runs the script and reports errors
-* **Rebuild from settings**: throws away hand edits and builds it again
-* **Save .vpy…**: saves it to run outside the app
+* While it says **from settings**, it follows every change you make.
+* When you type in it, it becomes **edited** and is used as it is. **Rebuild from settings** throws your edits away.
+* **Check** runs it and shows errors.
+* **Save .vpy…** saves it. It is short: the video on one line, the settings you changed, one line per step.
+* You can also load a `.vpy` you wrote yourself. It runs as written, with the sound and subtitles of the open source.
 
-A saved script runs on its own:
+A saved script runs in any VapourSynth program:
 
 ```
-vspipe -c y4m script.vpy - | ffmpeg -i - ...
+vspipe -c y4m script.vpy - | ffmpeg -i - out.mkv
 ```
 
-## Preview
+On a computer without EVA toolkit it needs the `eva` package: [[EVA in your own scripts]].
 
-The built-in preview has **Before / After / Split** (drag the divider), zoom **Fit / 1:1 / 2x–4x** (click the
-picture to zoom there), a frame slider, ◀ ▶ and playback. **VFR preview** shows the real VFR frames and timing.
+## vsview
 
-## vsview (optional)
+**Open in vsview** opens the video in [vsview](https://github.com/Jaded-Encoding-Thaumaturgy/vs-view), a frame-accurate viewer with one tab for the
+source, one for the result and more to compare. It reloads by itself when you change a setting.
 
-**Preview in vsview** opens the script in [vsview](https://github.com/Jaded-Encoding-Thaumaturgy/vs-view), a
-frame-accurate viewer with tabs to compare the stages frame by frame. It follows your changes live.
+vsview is optional (700 MB). Tick it in *Settings > Dependencies*.
 
-vsview isn't installed by default (it's about 700 MB). Add it in the **Dependencies** window: tick *Also install
-vsview* and press **Install vsview**.
+## AviSynth
 
-## AviSynth scripts
-
-The **AviSynth code** node (*Add a filter*, library group *Your own filters*) holds a plain AviSynth script. The first line `# AviSynth script`
-tells EVA it is AviSynth, not Python. `last` is the picture of the chain; end with `return clip`, or just let the last line be the result.
+A code step can hold an AviSynth script instead of Python. The first line says so. `last` is the picture of the chain:
 
 ```
 # AviSynth script
 AssumeTFF()
 src = last
 clean = src.TComb(mode=0)
-work = clean.TDeint(mode=1, type=2, full=true, tryWeave=false)
-return work
+return clean.TDeint(mode=1, type=2, full=true, tryWeave=false)
 ```
 
-* **AviSynth+ (64-bit)** must be available: installed on the PC, or downloaded in the **Dependencies** window (*Also download AviSynth+*, 19 MB, portable).
-* **Plugins and functions:** AviSynth+'s own plugin folders work as usual. More 64-bit plugins (`.dll`) and `.avsi` files go in
-  `my_filters\avisynth` (a whole collection can be copied in; 32-bit DLLs, runtime DLLs and other files are ignored).
-* **Bit depth:** the picture is 8-bit by default, because most AviSynth plugins (TComb, TDeint ...) need that. Write
-  `# AviSynth script - keep bit depth` as the first line to keep 10/16-bit.
-* **Deinterlacing or IVTC inside the script:** put the node in the *Telecine & interlacing* group and switch on **do the IVTC myself**: the script
-  then gets the raw interlaced picture and its frame rate is the export's rate.
-* **Errors** show AviSynth's own message and the line of your script.
-* **Memory:** at most three AviSynth environments stay open; each frame cache is limited to 1200 MB (`SetMemoryMax` in the script changes it).
-
+* **AviSynth+ (64-bit)** is needed: your own, or tick it in *Settings > Dependencies* (19 MB).
+* Put 64-bit plugins and `.avsi` files into `my_filters\avisynth`. AviSynth's own plugin folder works too.
+* The picture is 8-bit, because most AviSynth plugins need that. `# AviSynth script - keep bit depth` in the first line keeps 10 or 16 bit.
+* To deinterlace inside the script, put the step directly after *Telecine & interlacing* and switch on **Do the IVTC myself**. The script then gets the
+  interlaced picture.
+* Errors show AviSynth's own message with the line number.

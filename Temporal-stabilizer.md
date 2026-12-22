@@ -1,24 +1,32 @@
 # Temporal stabilizer
 
-Part of the [[Repair]] step. A stabilizer steadies what changes from frame to frame without belonging to the
-picture: flicker, "boiling" in still areas, wobbling lines and shimmering detail.
+A step on the Filtering page ([[Repair]]). It steadies what changes from frame to frame without belonging to the picture: flicker, "boiling"
+in still areas, wobbling lines.
+
+**Auto** chooses *Universal* and its strength. That is right for nearly every video.
 
 ## Methods
 
 | Method | Best for |
 |---|---|
-| **Universal** (recommended, chosen by Auto) | every kind of shot: fades, cuts, flashes, zooms and credits are never dragged into the next frame. Light / Normal / Strong. Explained in detail below. |
-| Steady plus | the steadiest result for cartoons: motion-compensated averaging + fine detail + still smoothing + a motion-aware still lock |
-| Steady chain | the same chain without the motion-aware lock; good for grainy film |
-| TTempSmooth | crawl and flicker |
+| **Universal** | every kind of shot. Fades, cuts, flashes, zooms and credits are never dragged into the next frame |
+| Steady plus | the steadiest result for cartoons |
+| Steady chain | grainy film |
+| TTempSmooth | leftover dot crawl and flicker |
 | Temporal fix (guided) | line wobble and shimmer |
-| TemporalFix AI | line wobble (TensorRT model) |
-| TemporalFix classic | the CPU version |
-| MC degrain | motion-compensated denoise |
+| TemporalFix AI | line wobble, with an AI model |
+| TemporalFix classic | the same idea on the processor |
+| MC degrain | noise, along the motion |
+
+**Strength**: *Light* keeps the most fine detail, *Strong* is for heavy boiling.
+
+*Pan shimmer*, *Video noise pattern*, *Moving credits* and *Credit rolls* in this step are explained in [[Laserdisc and tape]].
 
 ---
 
-# Universal, in detail
+# How Universal works
+
+For the curious; you don't need this to use it.
 
 The code is [`core/ustab.py`](https://github.com/EVA0111/EVA-toolkit/blob/main/core/ustab.py).
 
@@ -182,7 +190,8 @@ Higher dB is better; lower wobble and error are better. Universal is **better th
 
 ## 8. Using it elsewhere
 
-* **In your own VapourSynth script** (with `core/` on the Python path):
+* **In your own VapourSynth script**: `eva.stabilize(clip)` ([[EVA in your own scripts]]), any format in and out. The bare engine function (with
+  `core/` on the Python path):
 
   ```python
   import ustab

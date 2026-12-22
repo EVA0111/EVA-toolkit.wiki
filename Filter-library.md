@@ -1,39 +1,43 @@
 # Filter library
 
-**+ Add a filter** (Filtering tab) opens the library: 450+ filters in one searchable window.
+**+ Add > Filter** opens the library: more than 450 filters in one list you can search.
 
-**The window (also the model library):** it is a floating panel. Drag it by its title bar, resize it from any edge or
-corner (place and size are remembered), or press **⧉** to **pop it out into a window of its own** that you can move
-anywhere, also outside the app or onto another monitor (**⇲** brings it back). It stays open while you work and closes
-only with its **✕**, so you can add several filters in a row.
+![The filter window](https://raw.githubusercontent.com/EVA0111/EVA-toolkit/main/docs/guide/g05-library.png)
 
-**Replace:** click the **name** of a filter or model in the chain. The library opens on that item; pick another and press
-**Use this instead**. It takes the old one's place (same position, on / off and group). A model keeps its strength and
-colour fix; a filter starts with the new filter's own settings. The arrow on the card opens its settings.
+* **Left:** *Suggested* (what is often used at this place), *Favorites*, *Recent*, then groups by what a filter does.
+* **▸** on a row opens its description, its settings and a before / after of the frame you see.
+* **+ Add** puts it into the list. The window stays open, so you can add several.
+* **⧉** makes it a window of its own, for example for a second monitor.
+* Tags show where a filter comes from (*EVA*, *vs-jetpack*, a plugin) and whether it runs on the *GPU*.
 
-| Part | What it is |
-|---|---|
-| Left | categories with counts: *EVA stages*, *Code templates*, *Your own filters*, Denoise & grain, Deband, Deblock, Analog & composite, Dehalo, Sharpen, Anti-aliasing, Deinterlace & IVTC, Motion & frame rate, Blur, Resize, Colour, Crop, Frames, Masks, Measure, Text, Distortion, Tiling, Advanced |
-| Middle | search and chips (*Runs on the GPU*, *Temporal*, *Fast*, *Needs setup*, *Favorites*, *Recent*); cards with what each filter does |
-| Right | the selected filter: its settings, a before / after of the frame you are looking at (move the mouse over the picture to compare) and **Add** |
-
-Enter or a double-click adds the filter. It becomes a **group** in the list: drag its ⠿ handle to where it should run,
-duplicate it, switch its filters on and off, or drag it onto the [[Timeline and ranges]] to run it on a part only.
-Every filter shows its script text; **Custom / new filter** gives you a few lines of your own VapourSynth Python.
+Each filter becomes a step of its own. Drag it where it should run, or onto the Timeline to run it on one part. Its **⋯** menu has *Change
+filter…*, *Duplicate*, *Rename* and *Remove*.
 
 ## Where the filters come from
 
-* the app's own stages (AI cleanup, halo removal, colour alignment, stabilizer…) as extra steps anywhere;
-* **vs-jetpack** (vsdenoise, vsdehalo, vsaa, vsdeinterlace, vsscale, vsmasktools, vsrgtools…);
-* every **VapourSynth plugin** loaded by the engine. The release zip adds **75 more**, each load-tested: for example
-  bm3d, cas, dedot, dotkill, fmtconv, RemoveGrain (rgvs), EEDI3, descale, chromanr, TTempSmooth, zboxblur, FFT3DFilter,
-  Hysteresis, vs-placebo, TCanny, EqualizeHist. Only plugins built for VapourSynth's current API load (R81 refuses old
-  API 3 builds), and ones that need CUDA / NVRTC or Vulkan runtimes were left out. Their sources and hashes are in
-  `my_filters\plugins\_sources.json`;
-* **your own filters**: Python files in `my_filters\` (every function whose first argument is the clip becomes a
-  filter, with its other arguments as settings and its docstring as help) and `.dll` plugins in `my_filters\plugins\`.
-  Three stabilizers come this way (`my_filters\stabilizers.py`): **Stab** (small jitter and gate weave), **Steady camera**
-  (handheld shake, DepanStabilise) and **Stab, repeated**.
+* **EVA**: the app's own steps, for example a second halo removal after an upscale.
+* **vs-jetpack**: denoise, dehalo, anti-aliasing, scaling, masks and more.
+* **VapourSynth plugins**: 75 come with the app, each one tested.
+* **Your own**: see below.
 
-Filters that are untested or need a partner clip are hidden behind a "Show untested" link. Names and groups of the
-library live in `core\eva_toolbox\names.json`; edit it freely.
+**Show untested filters** also lists filters that need a second clip or something else the app can't give by itself.
+
+## Your own filters
+
+**New custom filter > Open editor** takes a few lines of VapourSynth Python. `clip` comes in, `clip` goes out:
+
+```python
+clip = core.std.BoxBlur(clip, hradius=1, vradius=1)
+```
+
+*Save as my filter* in the step's **⋯** menu keeps it in the library.
+
+You can also put files into `my_filters\` in the app folder:
+
+* a `.py` file: every function whose first argument is the clip becomes a filter, its other arguments become settings;
+* VapourSynth plugins (`.dll`) into `my_filters\plugins\`;
+* AviSynth plugins and `.avsi` files into `my_filters\avisynth\` ([[Script and vsview]] explains AviSynth code).
+
+Three stabilizers for shaking pictures come this way: **Stab**, **Steady camera** and **Stab, repeated**.
+
+An update keeps the files you put into `my_filters\`.

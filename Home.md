@@ -1,49 +1,42 @@
 # EVA toolkit
 
-**EVA toolkit** (formerly DVD Restore) is a Windows app that restores NTSC and PAL DVDs, other video files and still
-images: anime, cartoons and live action. It undoes what the DVD's mastering and the MPEG encoder did to the picture,
-lets you add any VapourSynth filter or AI model, then encodes and muxes the result with all audio and subtitle tracks.
+EVA toolkit is a Windows app that restores DVDs, laserdisc and tape captures, other video files and still images: anime, cartoons and
+live action. It repairs what the disc's mastering and the MPEG encoder did to the picture, runs any VapourSynth filter or AI model you
+add, and saves the result with all sound and subtitle tracks.
+
+![The window with a DVD open](https://raw.githubusercontent.com/EVA0111/EVA-toolkit/main/docs/guide/g02-opened.png)
 
 ## Start here
 
-* **[[Guide]]**: the easy guide, with pictures
-* **[[Installation]]**: download, first start and the Dependencies window
-* **[[Quick start]]**: from a disc to a finished file
+1. [[Installation]]: download and first start
+2. [[Guide]]: from a disc to a finished file, with pictures
+3. [[Troubleshooting]]: when something doesn't work
 
-## The window
+## What is wrong with your picture?
 
-The three tabs at the top are the steps: **Filtering → Colour → Deliver**. The preview is in the middle, the
-Timeline under it, Media and Presets on the left.
+![Before and after, enlarged](https://raw.githubusercontent.com/EVA0111/EVA-toolkit/main/docs/guide/before-after.png)
 
-| Where | What you do there |
-|---|---|
-| [[Source and episodes]] | open an ISO, a `VIDEO_TS` folder, a video file or an image; pick the title; cut episodes |
-| [[Repair]] (Filtering) | the steps: telecine and interlacing, dot crawl and rainbows, MPEG blocks, halos, colour alignment, crop, stabilizer, size, sharpen; delete them or add your own |
-| [[Filter library]] | 450+ filters: VapourSynth plugins, vs-jetpack, the app's stages, your own code |
-| [[AI models and engines]] | your upscale / restore models, their TensorRT engines, the shipped evana01 models |
-| [[Timeline and ranges]] | razor, cuts, run a step on a part of the video, adjustment layers |
-| [[Temporal stabilizer]] | steady flicker, boil and line wobble |
-| [[Colour]] (Colour tab) | levels, wheels, curves, LUTs, adjustment layers, scopes |
-| [[Crop and size]] | crop, aspect ratio, output size, resizer, sharpening |
-| [[Script and vsview]] | the VapourSynth script behind your settings; frame-accurate preview |
-| [[Export]] (Deliver tab) | encoder, quality, audio, the queue and the sync checks |
-
-## Reference
-
-* [[Settings and engines]]: PyTorch or TensorRT, engine builds, updates, the temporary folder
-* [[Troubleshooting]]: common problems and what to do
-* [[Folders and portable use]]: what is where, moving the app, updating, removing it
-* [[Building from source]]: running from the code and making the release zip
-
-## What makes a DVD look bad (and what fixes it)
-
-| You see | Cause | Fixed in |
+| You see | Where it comes from | Step |
 |---|---|---|
-| Juddering pans, combing on moving edges | 3:2 pulldown / interlacing | Telecine & interlacing (press **Analyze**) |
-| Crawling checkerboard on edges, colour fringes ("rainbows") | composite-video crosstalk in the master | Composite artifacts |
-| 8-px blocks, mosquito noise around lines | MPEG-2 compression | Compression |
-| Bright or dark rims beside outlines, echoes | analog edge enhancement / ringing | Halos |
-| Colour sitting off the lines, smeared colour | chroma delay and low colour resolution | Colour alignment |
-| Flicker, boiling still areas, wobbling lines | per-frame noise and filtering | [[Temporal stabilizer]] |
-| Camera shake, film-gate weave | old transfers | **Stab** / **Steady camera** in the [[Filter library]] |
-| Washed-out or crushed blacks, colour cast | mastering | [[Colour]] |
+| Combing on moving edges, juddering pans | film stored as interlaced video | Telecine & interlacing: press **Analyze** ([[Repair]]) |
+| Dots crawling along edges, rainbow colours on fine lines | composite video | Composite artifacts ([[Repair]]) |
+| 8-pixel blocks, noise around lines | MPEG-2 compression | Compression ([[Repair]]) |
+| Bright or dark rims beside outlines | sharpening on analog machines | Halos ([[Repair]]) |
+| Colour beside the lines, smeared colour | half-size, shifted colour | Colour alignment ([[Repair]]) |
+| Flicker, boiling still areas, wobbling lines | noise that changes every frame | [[Temporal stabilizer]] |
+| Sideways jitter, short streaks, line patterns | laserdisc or tape | [[Laserdisc and tape]] |
+| Grey blacks, colour cast | the transfer | [[Colour]] |
+| Shaking picture | old film transfers | **Stab** or **Steady camera** in the [[Filter library]] |
+
+## All pages
+
+**The window:** [[Source and episodes]] · [[Repair]] · [[Temporal stabilizer]] · [[Laserdisc and tape]] · [[Crop and size]] · [[Colour]] ·
+[[Timeline and ranges]] · [[Export]]
+
+**Filters and models:** [[Filter library]] · [[AI models and engines]] · [[Precision options]]
+
+**Scripts:** [[Script and vsview]] · [[EVA in your own scripts]]
+
+**Reference:** [[Settings and engines]] · [[Folders and portable use]] · [[Building from source]]
+
+What changed in each version is on the [Releases page](https://github.com/EVA0111/EVA-toolkit/releases).
