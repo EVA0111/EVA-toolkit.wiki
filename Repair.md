@@ -58,13 +58,22 @@ Jagged lines that are part of the master are something else; try *Anti-aliasing*
 ## Compression
 
 Repairs 8-pixel blocks, noise around lines and blocky colour. **Auto** switches it on only where the block grid can really be seen. It also
-softens film grain a little, so leave it off when you don't need it.
+softens film grain, so leave it off when you don't need it.
+
+* **Model**: **Detail** keeps grain and fine lines. **Smooth** gives a softer, cleaner picture and takes more grain away.
 
 ## Halos
 
 Bright or dark rims beside outlines, ringing, and the dark third line that some discs have outside the halo.
 
-* **AI · RepairNet** also removes the colour bleed in the same pass. **Classic** is a filter without AI.
+* **Method**: **AI**, or **Classic**, a filter without AI.
+* **Model** (for AI, one choice for *Halos* and *Colour alignment*):
+  * **RepairNet Detail** keeps grain and fine lines. It removes halos and colour bleed in the same pass.
+  * **RepairNet Smooth** does the same, and also smooths blocks and noise, with some grain and fine detail.
+  * **HaloNet + ChromaNet** are two separate models. Slower when both are on.
+
+  ![The Model menu in the Halos step](https://raw.githubusercontent.com/EVA0111/EVA-toolkit/main/docs/guide/g13-model-choice.png)
+
 * **Strength** 1 is normal.
 
 ## Colour alignment
@@ -74,7 +83,7 @@ A DVD stores colour at half size, and it often sits beside the lines.
 | Setting | What it does |
 |---|---|
 | Shift → right, Shift ↓ down | moves the colour, in pixels. **Auto** measures it |
-| Bleed fix | takes back colour that runs over the lines. **AI RepairNet** is best; the *Rebuild* filter and *AWarp* work without AI |
+| Bleed fix | takes back colour that runs over the lines. **AI RepairNet** is best; the *Rebuild* filter and *AWarp* work without AI. **Model** is the same choice as under *Halos* |
 | Clean white / black | takes the pink or green tint out of text, eye whites and outlines |
 | Colour steadying | see [[Laserdisc and tape]] |
 
@@ -82,3 +91,4 @@ A DVD stores colour at half size, and it often sits beside the lines.
 
 * [[Temporal stabilizer]]: flicker, boiling and wobbling lines
 * [[Crop and size]]: black borders, aspect ratio, output size, sharpening
+* **Film grain**: a filter you add, see [[Filter library]]

@@ -20,7 +20,7 @@ The package is one file, `eva_toolkit-….whl`, with the engine and the repair m
 [latest release](https://github.com/EVA0111/EVA-toolkit/releases/latest):
 
 ```
-python -m pip install eva_toolkit-0.1.0-py3-none-any.whl
+python -m pip install eva_toolkit-0.2.0-py3-none-any.whl
 ```
 
 It needs Python 3.12 or newer and brings VapourSynth and the plugins it uses. The AI repairs also need **PyTorch**; for an NVIDIA
@@ -55,16 +55,17 @@ import eva
 | `pal(clip, mode="auto")` | 25 fps material: looks at the clip and picks field matching, 50 fps or nothing |
 | `deinterlace(clip, double_rate=True)` | interlaced video, every field a frame (QTGMC) |
 | **Repairs** | |
-| `deblock(clip, strength=1.0)` | MPEG blocks, mosquito noise |
+| `deblock(clip, strength=1.0, model="detail")` | MPEG blocks, mosquito noise. `model="smooth"`: softer and cleaner |
 | `dots(clip, strength=1.0)` | dot crawl and rainbows |
-| `halos(clip, strength=1.0)` | halos, ringing, echoes, third lines |
+| `halos(clip, strength=1.0, model="detail")` | halos, ringing, echoes, third lines |
 | `colour_bleed(clip, strength=1.0)` | colour smeared over the outlines |
-| `repair(clip, halos=1.0, bleed=1.0)` | both of the above in one pass, faster |
+| `repair(clip, halos=1.0, bleed=1.0, model="detail")` | both of the above in one pass, faster |
 | `colour_shift(clip, x=0, y=0)` | moves the colour against the picture (pixels, parts allowed) |
 | `anti_alias(clip, strength=1.0, lines="all")` | stair-steps on lines; `lines="sloped"` only on thin sloped lines |
 | `stabilize(clip, method="ustab", level="normal")` | shimmer, line wobble, flicker |
 | **Finish** | |
 | `sharpen(clip, luma=0.3, colour=0, lines=0)` | sharpening that cannot make halos |
+| `grain(clip, strength=1.0, model="soft", seed=0)` | film grain, as the last step at the final size; `model="harsh"` is stronger |
 | `resize(clip, width, height, kernel="spline36")`, `crop(clip, left, right, top, bottom)` | size; the colour space follows |
 | `grade(clip, gamma=1.1, sat=1.05, ...)` | colour correction with the app's values |
 | **Laserdisc and tape** (the first two before `ivtc`) | |

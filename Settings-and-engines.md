@@ -14,7 +14,7 @@ Open the settings with **⚙** at the top right.
 
 The badge at the top of the window shows what is used. If a model can't run on your choice, the app takes the next best one and says so in the log.
 
-**Halo and bleed cleaner**: *RepairNet* does both in one pass. *HaloNet + ChromaNet* are the older separate models.
+Which repair model runs is chosen in the steps themselves: *Model* in *Compression*, *Halos* and *Colour alignment* ([[Repair]]).
 
 How exact a model is calculated is set for each model: [[Precision options]].
 

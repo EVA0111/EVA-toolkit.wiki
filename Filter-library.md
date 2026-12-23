@@ -22,6 +22,15 @@ filter…*, *Duplicate*, *Rename* and *Remove*.
 
 **Show untested filters** also lists filters that need a second clip or something else the app can't give by itself.
 
+## Film grain
+
+**Film grain (GrainSynth)** adds grain measured from real film scans, by [bendel](https://github.com/bendelmusic/misc/releases/tag/filter).
+
+* **Grain**: *Soft*, or *Strong, harsh*. **Strength** 1 is as strong as the film it was measured from.
+* **Pattern**: another number gives another random pattern. The same number always gives the same grain.
+* It always runs last, at the final size. The picture under it is not changed.
+* Grain needs a higher bitrate: expect files about twice as big.
+
 ## Your own filters
 
 **New custom filter > Open editor** takes a few lines of VapourSynth Python. `clip` comes in, `clip` goes out:
