@@ -68,8 +68,9 @@ More: [[Colour]].
 
 ## 8. Deliver
 
-Choose an encoder (x264 is a good start), the quality and the folder, and press **Add to queue**. The app checks first whether a file
-would be overwritten or the drive is nearly full. Then start the **Queue**.
+Choose an encoder (x264 is a good start), the quality and the folder, and press **Add and start**. With **Add to the queue** the video only
+waits: add more videos, then press **Start queue** in the **Queue** tab. The app checks first whether a file would be overwritten or the drive
+is nearly full.
 
 ![The Deliver page](https://raw.githubusercontent.com/EVA0111/EVA-toolkit/main/docs/guide/g08-deliver.png)
 

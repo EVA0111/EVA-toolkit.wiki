@@ -27,11 +27,23 @@ For a DVD with x264, **quality (CRF) 14 to 18** can hardly be told from the orig
 
 ## The queue
 
-**Add to queue** checks first: does the file already exist, do two episodes have the same name, is the drive nearly full? You choose *Keep both*,
+* **Add to the queue** only adds the ticked episodes. Nothing runs until you press **Start queue** in the **Queue** tab. So you can set up several
+  videos one after the other and start them all in the evening.
+* **Add and start** adds them and starts the queue at once.
+
+![Three videos wait in the queue](https://raw.githubusercontent.com/EVA0111/EVA-toolkit/main/docs/guide/g14-queue.png)
+
+The app checks first: does the file already exist, do two episodes have the same name, is the drive nearly full? You choose *Keep both*,
 *Replace* or *Cancel*.
 
-Start the queue in the **Queue** tab. You can work on another episode while it runs. A waiting queue is kept when you close the app, and never
-starts by itself.
+Every job keeps the settings it was added with. What you change afterwards is not in it: remove the job and add the episode again.
+
+**While the queue runs** you can open other files and discs, import a title and set up the next video. *Add to the queue* then puts it behind
+the other jobs. *Auto*, *Analyze* and *Play* wait until the export is done. *Stop* ends the job that runs, and the queue pauses.
+
+**When the queue is finished** the PC can sleep, hibernate or shut down. Choose it above the jobs; you have 60 seconds to cancel.
+
+A waiting queue is kept when you close the app, and never starts by itself.
 
 While it is written, a file is called `….part.mkv`. It gets its real name when it is complete, so a file without `.part` is always whole.
 
